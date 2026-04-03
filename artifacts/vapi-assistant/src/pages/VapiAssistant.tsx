@@ -10,7 +10,7 @@ interface Config {
 }
 
 const DEFAULT_CONFIG: Config = {
-  apiKey: "",
+  apiKey: "178345f8-7cff-4942-aebe-910e569630ec",
   assistantId: "",
   displayNumber: "",
 };
@@ -18,7 +18,14 @@ const DEFAULT_CONFIG: Config = {
 function loadConfig(): Config {
   try {
     const stored = localStorage.getItem("vapi_config");
-    if (stored) return { ...DEFAULT_CONFIG, ...JSON.parse(stored) };
+    if (stored) {
+      const parsed = JSON.parse(stored) as Partial<Config>;
+      return {
+        ...DEFAULT_CONFIG,
+        ...parsed,
+        apiKey: parsed.apiKey || DEFAULT_CONFIG.apiKey,
+      };
+    }
   } catch {}
   return DEFAULT_CONFIG;
 }
@@ -374,14 +381,36 @@ export default function VapiAssistant() {
             )}
 
             {/* Tips */}
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-700 space-y-1">
-              <p className="font-semibold">Tips for Android</p>
-              <ul className="space-y-0.5 list-disc list-inside text-amber-600">
-                <li>Enable speakerphone for best audio</li>
-                <li>Grant microphone permission when prompted</li>
-                <li>Keep screen on during calls</li>
-                <li>Use AudioRelay to route audio to other apps</li>
-              </ul>
+            <div className="space-y-3">
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-700 space-y-2">
+                <p className="font-semibold">Android Audio Routing</p>
+                <div>
+                  <p className="font-medium text-amber-800 mb-1">Method 1 — SoundAbout (recommended)</p>
+                  <ul className="space-y-0.5 list-disc list-inside text-amber-600">
+                    <li>Install <span className="font-medium">SoundAbout</span> from Google Play</li>
+                    <li>Open SoundAbout and set media output to your target app</li>
+                    <li>Advanced audio routing &amp; output/input control</li>
+                    <li>Free — no root required</li>
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-medium text-amber-800 mb-1">Method 2 — Developer Options</p>
+                  <ul className="space-y-0.5 list-disc list-inside text-amber-600">
+                    <li>Go to Settings → About Phone</li>
+                    <li>Tap <span className="font-medium">Build Number</span> 7 times to unlock</li>
+                    <li>In Developer Options, enable <span className="font-medium">Disable absolute volume</span></li>
+                    <li>Gives finer control over audio routing</li>
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-medium text-amber-800 mb-1">General tips</p>
+                  <ul className="space-y-0.5 list-disc list-inside text-amber-600">
+                    <li>Enable speakerphone for best audio quality</li>
+                    <li>Grant microphone permission when prompted</li>
+                    <li>Screen stays on automatically during calls</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </div>
