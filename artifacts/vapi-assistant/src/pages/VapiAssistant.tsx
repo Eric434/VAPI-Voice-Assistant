@@ -59,7 +59,9 @@ export default function VapiAssistant() {
     analyserRef.current.getByteFrequencyData(data);
     const chunk = Math.floor(data.length / 5);
     for (let i = 0; i < 5; i++) {
-      const avg = data.slice(i * chunk, (i + 1) * chunk).reduce((a, b) => a + b, 0) / chunk;
+      const avg =
+        data.slice(i * chunk, (i + 1) * chunk).reduce((a, b) => a + b, 0) /
+        chunk;
       const scale = 0.15 + (avg / 255) * 0.85;
       setBar(i, scale);
     }
@@ -166,7 +168,9 @@ export default function VapiAssistant() {
       await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch {
       setStatus("error");
-      setStatusMsg("Microphone permission denied. Please allow access and try again.");
+      setStatusMsg(
+        "Microphone permission denied. Please allow access and try again.",
+      );
       return;
     }
 
@@ -234,22 +238,51 @@ export default function VapiAssistant() {
               className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/20 transition-colors"
               aria-label="Settings"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                />
               </svg>
             </button>
 
-            <div className={`w-16 h-16 rounded-full mx-auto mb-3 flex items-center justify-center transition-all duration-300 ${isActive ? "bg-white/30 scale-110" : "bg-white/20"}`}>
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                  d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+            <div
+              className={`w-16 h-16 rounded-full mx-auto mb-3 flex items-center justify-center transition-all duration-300 ${isActive ? "bg-white/30 scale-110" : "bg-white/20"}`}
+            >
+              <svg
+                className="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
+                />
               </svg>
             </div>
 
-            <h1 className="text-xl font-bold tracking-tight">VAPI Voice Assistant</h1>
-            <p className="text-white/70 text-sm mt-1">AI voice calls in your browser</p>
+            <h1 className="text-xl font-bold tracking-tight">
+              VAPI Voice Assistant
+            </h1>
+            <p className="text-white/70 text-sm mt-1">
+              AI voice calls in your browser
+            </p>
 
             {config.displayNumber && (
               <div className="mt-3 bg-white/20 rounded-xl px-4 py-2 text-sm font-medium tracking-wide">
@@ -261,37 +294,57 @@ export default function VapiAssistant() {
           <div className="p-6 space-y-4">
             {/* Settings Panel */}
             {showSettings && (
-              <form onSubmit={handleSaveConfig} className="space-y-3 bg-gray-50 rounded-2xl p-4 border border-gray-200">
-                <h2 className="font-semibold text-gray-800 text-sm uppercase tracking-wide">Configuration</h2>
+              <form
+                onSubmit={handleSaveConfig}
+                className="space-y-3 bg-gray-50 rounded-2xl p-4 border border-gray-200"
+              >
+                <h2 className="font-semibold text-gray-800 text-sm uppercase tracking-wide">
+                  Configuration
+                </h2>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">VAPI Public Key</label>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">
+                    VAPI Public Key
+                  </label>
                   <input
                     type="text"
                     value={config.apiKey}
-                    onChange={(e) => setConfig((c) => ({ ...c, apiKey: e.target.value }))}
+                    onChange={(e) =>
+                      setConfig((c) => ({ ...c, apiKey: e.target.value }))
+                    }
                     placeholder="pk_xxxxxxxxxxxxxxxx"
                     className="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Assistant ID</label>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">
+                    Assistant ID
+                  </label>
                   <input
                     type="text"
                     value={config.assistantId}
-                    onChange={(e) => setConfig((c) => ({ ...c, assistantId: e.target.value }))}
+                    onChange={(e) =>
+                      setConfig((c) => ({ ...c, assistantId: e.target.value }))
+                    }
                     placeholder="asst_xxxxxxxxxxxxxxxx"
                     className="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Display Number (optional)</label>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">
+                    Display Number (optional)
+                  </label>
                   <input
                     type="text"
                     value={config.displayNumber}
-                    onChange={(e) => setConfig((c) => ({ ...c, displayNumber: e.target.value }))}
+                    onChange={(e) =>
+                      setConfig((c) => ({
+                        ...c,
+                        displayNumber: e.target.value,
+                      }))
+                    }
                     placeholder="+1 (555) 123-4567"
                     className="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent bg-white"
                   />
@@ -315,7 +368,12 @@ export default function VapiAssistant() {
 
                 <p className="text-xs text-gray-500">
                   Get your keys from{" "}
-                  <a href="https://dashboard.vapi.ai" target="_blank" rel="noreferrer" className="text-violet-600 underline">
+                  <a
+                    href="https://dashboard.vapi.ai"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-violet-600 underline"
+                  >
                     dashboard.vapi.ai
                   </a>
                 </p>
@@ -323,11 +381,15 @@ export default function VapiAssistant() {
             )}
 
             {/* Audio Visualizer */}
-            <div className={`flex items-end justify-center gap-1.5 h-12 transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-0"}`}>
+            <div
+              className={`flex items-end justify-center gap-1.5 h-12 transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-0"}`}
+            >
               {[0, 1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
-                  ref={(el) => { barsRef.current[i] = el; }}
+                  ref={(el) => {
+                    barsRef.current[i] = el;
+                  }}
                   className={`w-2 rounded-full transition-colors duration-300 origin-bottom ${isSpeaking ? "bg-violet-500" : "bg-indigo-400"}`}
                   style={{ height: "100%", transform: "scaleY(0.15)" }}
                 />
@@ -337,7 +399,9 @@ export default function VapiAssistant() {
             {/* Volume */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-gray-500">Volume</label>
+                <label className="text-xs font-medium text-gray-500">
+                  Volume
+                </label>
                 <span className="text-xs text-gray-500">{volume}%</span>
               </div>
               <input
@@ -351,7 +415,9 @@ export default function VapiAssistant() {
             </div>
 
             {/* Status */}
-            <div className={`text-sm font-medium px-4 py-3 rounded-xl border ${statusColors[status]} transition-all duration-300`}>
+            <div
+              className={`text-sm font-medium px-4 py-3 rounded-xl border ${statusColors[status]} transition-all duration-300`}
+            >
               {statusMsg}
             </div>
 
@@ -361,9 +427,18 @@ export default function VapiAssistant() {
                 onClick={startCall}
                 className="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold py-4 rounded-2xl text-base transition-all duration-200 active:scale-95 shadow-lg shadow-violet-200 flex items-center justify-center gap-2"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                  />
                 </svg>
                 Start Call
               </button>
@@ -372,9 +447,18 @@ export default function VapiAssistant() {
                 onClick={endCall}
                 className="w-full bg-gradient-to-r from-red-500 to-rose-500 hover:from-red-600 hover:to-rose-600 text-white font-semibold py-4 rounded-2xl text-base transition-all duration-200 active:scale-95 shadow-lg shadow-red-200 flex items-center justify-center gap-2"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                    d="M16 8l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M5 3a2 2 0 00-2 2v1c0 8.284 6.716 15 15 15h1a2 2 0 002-2v-3.28a1 1 0 00-.684-.948l-4.493-1.498a1 1 0 00-1.21.502l-1.13 2.257a11.042 11.042 0 01-5.516-5.517l2.257-1.129a1 1 0 00.502-1.21L7.228 3.683A1 1 0 006.279 3H5z" />
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M16 8l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M5 3a2 2 0 00-2 2v1c0 8.284 6.716 15 15 15h1a2 2 0 002-2v-3.28a1 1 0 00-.684-.948l-4.493-1.498a1 1 0 00-1.21.502l-1.13 2.257a11.042 11.042 0 01-5.516-5.517l2.257-1.129a1 1 0 00.502-1.21L7.228 3.683A1 1 0 006.279 3H5z"
+                  />
                 </svg>
                 End Call
               </button>
@@ -385,25 +469,44 @@ export default function VapiAssistant() {
               <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-700 space-y-2">
                 <p className="font-semibold">Android Audio Routing</p>
                 <div>
-                  <p className="font-medium text-amber-800 mb-1">Method 1 — SoundAbout (recommended)</p>
+                  <p className="font-medium text-amber-800 mb-1">
+                    Method 1 — SoundAbout (recommended)
+                  </p>
                   <ul className="space-y-0.5 list-disc list-inside text-amber-600">
-                    <li>Install <span className="font-medium">SoundAbout</span> from Google Play</li>
-                    <li>Open SoundAbout and set media output to your target app</li>
+                    <li>
+                      Install <span className="font-medium">SoundAbout</span>{" "}
+                      from Google Play
+                    </li>
+                    <li>
+                      Open SoundAbout and set media output to your target app
+                    </li>
                     <li>Advanced audio routing &amp; output/input control</li>
                     <li>Free — no root required</li>
                   </ul>
                 </div>
                 <div>
-                  <p className="font-medium text-amber-800 mb-1">Method 2 — Developer Options</p>
+                  <p className="font-medium text-amber-800 mb-1">
+                    Method 2 — Developer Options
+                  </p>
                   <ul className="space-y-0.5 list-disc list-inside text-amber-600">
                     <li>Go to Settings → About Phone</li>
-                    <li>Tap <span className="font-medium">Build Number</span> 7 times to unlock</li>
-                    <li>In Developer Options, enable <span className="font-medium">Disable absolute volume</span></li>
+                    <li>
+                      Tap <span className="font-medium">Build Number</span> 7
+                      times to unlock
+                    </li>
+                    <li>
+                      In Developer Options, enable{" "}
+                      <span className="font-medium">
+                        Disable absolute volume
+                      </span>
+                    </li>
                     <li>Gives finer control over audio routing</li>
                   </ul>
                 </div>
                 <div>
-                  <p className="font-medium text-amber-800 mb-1">General tips</p>
+                  <p className="font-medium text-amber-800 mb-1">
+                    General tips
+                  </p>
                   <ul className="space-y-0.5 list-disc list-inside text-amber-600">
                     <li>Enable speakerphone for best audio quality</li>
                     <li>Grant microphone permission when prompted</li>
