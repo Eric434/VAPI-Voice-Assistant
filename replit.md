@@ -4,6 +4,10 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## Artifacts
+
+- **VAPI Voice Assistant** (`artifacts/vapi-assistant`) — Mobile-friendly React web app for AI voice calls via the VAPI API. Users configure their VAPI Public Key + Assistant ID in-app (saved to localStorage). Features: call start/end, microphone permission handling, live audio visualizer, volume control, wake lock for Android, and Android audio routing tips.
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces
